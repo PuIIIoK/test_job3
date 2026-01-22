@@ -1,0 +1,86 @@
+// Media queries
+@mixin mobile {
+    @media (max-width: #{$breakpoint-tablet - 1}) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: #{$breakpoint-tablet}) and (max-width: #{$breakpoint-desktop - 1}) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: #{$breakpoint-desktop}) {
+        @content;
+    }
+}
+
+@mixin large {
+    @media (min-width: #{$breakpoint-large}) {
+        @content;
+    }
+}
+
+// Flexbox
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// Transitions
+@mixin transition($property: all, $duration: 0.3s, $easing: ease) {
+    transition: $property $duration $easing;
+}
+
+// Text gradient
+@mixin text-gradient($start-color, $end-color) {
+    background: linear-gradient(90deg, $start-color 0%, $end-color 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+// Circle dot
+@mixin circle-dot($size: $circle-dot-size) {
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    background-color: $color-circle-dot;
+    cursor: pointer;
+    @include transition(all, 0.3s, ease);
+}
+
+// Navigation button
+@mixin nav-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba($color-text-dark, 0.5);
+    background: transparent;
+    cursor: pointer;
+    @include flex-center;
+    @include transition(all, 0.2s, ease);
+
+    &:hover {
+        background: $color-white;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}

@@ -1,0 +1,128 @@
+// Colors
+$color-primary-blue: #3877EE;
+$color-primary-pink: #EF5DA8;
+$color-text-dark: #42567A;
+$color-text-light: #42567A;
+$color-border: rgba(66, 86, 122, 0.1);
+$color-background: #F4F5F9;
+$color-white: #FFFFFF;
+$color-circle-dot: #42567A;
+$color-circle-dot-active: #42567A;
+
+// Typography
+$font-family-primary: 'PT Sans', sans-serif;
+$font-family-numbers: 'Bebas Neue', cursive;
+
+// Font sizes
+$font-size-title: 56px;
+$font-size-year-large: 200px;
+$font-size-year-mobile: 56px;
+$font-size-event-year: 25px;
+$font-size-event-text: 20px;
+$font-size-nav-number: 14px;
+
+// Spacing
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 40px;
+$spacing-xl: 80px;
+
+// Circle
+$circle-size: 530px;
+$circle-dot-size: 6px;
+$circle-dot-active-size: 56px;
+
+// Breakpoints
+$breakpoint-mobile: 320px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large: 1440px;
+
+// Z-index
+$z-index-circle: 1;
+$z-index-years: 2;
+$z-index-navigation: 3;
+$z-index-slider: 4;
+
+// Mixins
+@mixin mobile {
+    @media (max-width: #{$breakpoint-tablet - 1}) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media (min-width: #{$breakpoint-tablet}) and (max-width: #{$breakpoint-desktop - 1}) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: #{$breakpoint-desktop}) {
+        @content;
+    }
+}
+
+@mixin large {
+    @media (min-width: #{$breakpoint-large}) {
+        @content;
+    }
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+@mixin transition($property: all, $duration: 0.3s, $easing: ease) {
+    transition: $property $duration $easing;
+}
+
+@mixin text-gradient($start-color, $end-color) {
+    background: linear-gradient(90deg, $start-color 0%, $end-color 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@mixin circle-dot($size: $circle-dot-size) {
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    background-color: $color-circle-dot;
+    cursor: pointer;
+    @include transition(all, 0.3s, ease);
+}
+
+@mixin nav-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba($color-text-dark, 0.5);
+    background: transparent;
+    cursor: pointer;
+    @include flex-center;
+    @include transition(all, 0.2s, ease);
+
+    &:hover {
+        background: $color-white;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}

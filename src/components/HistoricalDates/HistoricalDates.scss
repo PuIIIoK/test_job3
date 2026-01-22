@@ -1,0 +1,349 @@
+@use '../../styles/variables' as *;
+
+.historical-dates {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 170px 80px 104px;
+    background-color: $color-background;
+    overflow: hidden;
+
+    @include mobile {
+        padding: 59px 20px 52px;
+        min-height: auto;
+    }
+
+    // Vertical line
+    &__line {
+        position: absolute;
+        background-color: $color-border;
+
+        &--vertical {
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            transform: translateX(-50%);
+
+            @include mobile {
+                display: none;
+            }
+        }
+
+        &--horizontal {
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            transform: translateY(-50%);
+
+            @include mobile {
+                display: none;
+            }
+        }
+    }
+
+    // Header
+    &__header {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 78px;
+        margin-bottom: 75px;
+        z-index: 10;
+
+        @include mobile {
+            gap: 0;
+            margin-bottom: 56px;
+        }
+    }
+
+    &__title-accent {
+        width: 5px;
+        height: 120px;
+        flex-shrink: 0;
+        background: linear-gradient(180deg, $color-primary-blue 0%, $color-primary-pink 100%);
+
+        @include mobile {
+            display: none;
+        }
+    }
+
+    &__title {
+        font-family: $font-family-primary;
+        font-size: $font-size-title;
+        font-weight: 700;
+        line-height: 1.2;
+        color: $color-text-dark;
+        margin: 0;
+
+        @include mobile {
+            font-size: 20px;
+            line-height: 1.2;
+
+            br {
+                display: none;
+            }
+        }
+    }
+
+    // Circle navigation wrapper
+    &__circle-wrapper {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: $z-index-circle;
+
+        @include mobile {
+            display: none;
+        }
+    }
+
+    // Years
+    &__years {
+        position: relative;
+        z-index: $z-index-years;
+        margin-bottom: 137px;
+
+        @include mobile {
+            margin-bottom: 56px;
+        }
+    }
+
+    // Navigation
+    &__nav {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 56px;
+
+        @include mobile {
+            order: 3;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0;
+            margin-top: 30px;
+        }
+    }
+
+    &__nav-counter {
+        font-family: $font-family-primary;
+        font-size: 14px;
+        color: $color-text-dark;
+    }
+
+    &__nav-buttons {
+        display: flex;
+        gap: 20px;
+
+        @include mobile {
+            gap: 8px;
+        }
+    }
+
+    &__nav-button {
+        @include nav-button;
+
+        @include mobile {
+            width: 25px;
+            height: 25px;
+
+            svg {
+                width: 6px;
+                height: 8px;
+            }
+        }
+    }
+
+    // Slider
+    &__slider {
+        position: relative;
+        z-index: $z-index-slider;
+
+        @include mobile {
+            order: 2;
+        }
+    }
+
+    // Mobile dots
+    &__dots {
+        display: none;
+
+        @include mobile {
+            order: 4;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    }
+
+    &__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        border: none;
+        background-color: rgba($color-text-dark, 0.4);
+        cursor: pointer;
+        padding: 0;
+        @include transition(all, 0.2s, ease);
+
+        &.is-active {
+            background-color: $color-text-dark;
+        }
+
+        &:hover {
+            background-color: $color-text-dark;
+        }
+    }
+}
+
+// Circle navigation
+.circle-navigation {
+    position: relative;
+    width: 530px;
+    height: 530px;
+
+    &__svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    &__dot-wrapper {
+        cursor: pointer;
+
+        &:hover {
+            .circle-navigation__dot {
+                r: 28px;
+                fill: #F4F5F9;
+                stroke: rgba(66, 86, 122, 0.5);
+                stroke-width: 1px;
+            }
+        }
+    }
+
+    &__dot {
+        @include transition(all, 0.3s, ease);
+    }
+
+    &__title {
+        position: absolute;
+        top: 50%;
+        right: -80px;
+        transform: translateY(-50%);
+        font-family: $font-family-primary;
+        font-size: 20px;
+        font-weight: 700;
+        color: $color-text-dark;
+        white-space: nowrap;
+        padding-left: 20px;
+    }
+}
+
+// Animated years
+.animated-years {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+
+    @include mobile {
+        gap: 25px;
+        justify-content: flex-start;
+    }
+
+    &__start,
+    &__end {
+        font-family: $font-family-numbers;
+        font-size: $font-size-year-large;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.02em;
+
+        @include mobile {
+            font-size: $font-size-year-mobile;
+        }
+    }
+
+    &__start {
+        color: $color-primary-blue;
+    }
+
+    &__end {
+        color: $color-primary-pink;
+    }
+}
+
+// Events slider
+.events-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    &__controls {
+        display: none;
+    }
+
+    &__swiper {
+        overflow: hidden;
+        width: 100%;
+    }
+
+    &__slide {
+        height: auto;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    &__pagination {
+        display: none;
+
+        @include mobile {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    }
+}
+
+// Event card
+.event-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 15px;
+    overflow: hidden;
+
+    &__year {
+        font-family: $font-family-primary;
+        font-size: $font-size-event-year;
+        font-weight: 700;
+        color: $color-primary-blue;
+        margin: 0 0 15px;
+
+        @include mobile {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+    }
+
+    &__description {
+        font-family: $font-family-primary;
+        font-size: $font-size-event-text;
+        font-weight: 400;
+        line-height: 1.5;
+        color: $color-text-dark;
+        margin: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+
+        @include mobile {
+            font-size: 14px;
+            line-height: 1.45;
+        }
+    }
+}
